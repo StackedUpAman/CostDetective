@@ -76,4 +76,4 @@ def generate_billing_data(
 - [x] **AWS Cost Explorer:** Confirmed `ResultsByTime[].Groups[].Metrics.UnblendedCost.Amount` returns a string that must be cast to `float`.
 - [x] **Kubernetes API:** Confirmed `V1Node` (`status.capacity`, `status.conditions`) and `V1Deployment` (`spec.replicas`, `status.ready_replicas`) structure.
 - [x] **Terraform Plan JSON:** Confirmed `resource_changes[].change.before` and `change.after` structure in `terraform show -json`.
-- [ ] **Determinism:** Confirmed running `generate_billing_data(scenario_id="SCN-01", seed=42)` twice produces identical `data/billing.csv` files.
+- [x] **Determinism:** Confirmed running `generate_billing_data(scenario_id="SCN-01", seed=42)` twice produces identical `data/billing.csv` files.
