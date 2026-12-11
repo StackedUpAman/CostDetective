@@ -1,0 +1,60 @@
+{
+  "nodes": {
+    "items": [
+      {
+        "metadata": {
+          "name": "ip-10-0-1-12.ec2.internal"
+        },
+        "status": {
+          "capacity": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "conditions": [
+            {
+              "status": "True",
+              "type": "Ready"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "deployments": {
+    "items": [
+      {
+        "metadata": {
+          "name": "api-gateway",
+          "namespace": "default"
+        },
+        "spec": {
+          "replicas": 6,
+          "selector": {
+            "matchLabels": {
+              "app": "api-gateway"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "api-gateway"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "image": "api:1.0",
+                  "name": "api"
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "readyReplicas": 6,
+          "replicas": 6
+        }
+      }
+    ]
+  }
+}
