@@ -31,3 +31,5 @@ experiments/.probe/
 *.tfstate
 *.tfstate.*
 crash.log
+
+experiments/raw_*.json
