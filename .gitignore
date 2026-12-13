@@ -30,4 +30,9 @@ experiments/.probe/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
+tfplan
 crash.log
+
+# 1 - api probe raw json dumps (local scratch outputs)
+experiments/raw_*.json
