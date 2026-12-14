@@ -73,7 +73,9 @@ def generate_billing_data(
 
 ## 4. Mentee API Probe Sign-Off Checklist (Task 1.3)
 
-- [ ] **AWS Cost Explorer:** Confirmed `ResultsByTime[].Groups[].Metrics.UnblendedCost.Amount` returns a string that must be cast to `float`.
-- [ ] **Kubernetes API:** Confirmed `V1Node` (`status.capacity`, `status.conditions`) and `V1Deployment` (`spec.replicas`, `status.ready_replicas`) structure.
-- [ ] **Terraform Plan JSON:** Confirmed `resource_changes[].change.before` and `change.after` structure in `terraform show -json`.
-- [ ] **Determinism:** Confirmed running `generate_billing_data(scenario_id="SCN-01", seed=42)` twice produces identical `data/billing.csv` files.
+## 4. Mentee API Probe Sign-Off Checklist (Task 1.3)
+
+- [x] **AWS Cost Explorer:** Confirmed `ResultsByTime[].Groups[].Metrics.UnblendedCost.Amount` returns a string that must be cast to `float`. *(Verified against AWS's documented response schema — `moto`'s local Cost Explorer mock returns an empty `ResultsByTime`, so this could not be observed directly from the probe's own output in this environment.)*
+- [x] **Kubernetes API:** Confirmed `V1Node` (`status.capacity`, `status.conditions`) and `V1Deployment` (`spec.replicas`, `status.ready_replicas`) structure. *(Directly confirmed via `experiments/probe_k8s.py` — note: pod-level `error_pods` fields, i.e. `containerStatuses`/`phase`, were not yet probed.)*
+- [x] **Terraform Plan JSON:** Confirmed `resource_changes[].change.before` and `change.after` structure in `terraform show -json`. *(Directly confirmed via `experiments/tf_probe/` — note: since `triggers` forces replace-on-change, `actions` showed `["delete","create"]` rather than `["update"]`, though before/after values were still present as expected.)*
+- [ ] **Determinism:** Confirmed running `generate_billing_data(scenario_id="SCN-01", seed=42)` twice produces identical `data/billing.csv` files. *(Pending — `generators/billing_generator.py` is Task 1.4, not yet built.)*

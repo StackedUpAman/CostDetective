@@ -31,3 +31,9 @@ experiments/.probe/
 *.tfstate
 *.tfstate.*
 crash.log
+
+
+experiments/raw_*.json
+experiments/tf_probe/.terraform/
+experiments/tf_probe/terraform.tfstate*
+experiments/tf_probe/tfplan*
