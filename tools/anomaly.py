@@ -56,8 +56,14 @@ def detect_anomalies(
             baseline = float(np.mean(history))
             std_dev = float(np.std(history, ddof=0))
 
-            # A zero-variance baseline cannot establish a statistical spike.
-            if std_dev == 0.0 or not math.isfinite(std_dev):
+            # A zero-variance baseline cannot establish a statistical spike;
+            # guard against IEEE 754 rounding noise on repeated float values (e.g. 100.1).
+            if (
+                not math.isfinite(baseline)
+                or not math.isfinite(std_dev)
+                or np.all(history == history[0])
+                or math.isclose(std_dev, 0.0, abs_tol=1e-12 * max(1.0, abs(baseline)))
+            ):
                 continue
 
             z_score = (actual - baseline) / std_dev
